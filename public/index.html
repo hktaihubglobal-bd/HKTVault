@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKTVault — HKT DIRECTOR AI Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">HKT</div>
+        <div>
+          <strong>HKTVault</strong>
+          <small class="brand-tag">HKT DIRECTOR AI</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="studio" data-i18n="navStudio">Tải xuống</button>
+        <button class="nav-btn" data-tab="queue">
+          <span data-i18n="navQueue">Hàng đợi</span>
+          <span class="badge" id="queue-badge" hidden>0</span>
+        </button>
+        <button class="nav-btn" data-tab="history" data-i18n="navHistory">Lịch sử</button>
+        <button class="nav-btn" data-tab="tools" data-i18n="navTools">Công cụ & Vault</button>
+        <button class="nav-btn" data-tab="guide" data-i18n="navGuide">Hướng dẫn</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="controls-row">
+          <button id="lang-toggle" class="ghost-btn">EN</button>
+          <button id="theme-toggle" class="ghost-btn">☀ / ☾</button>
+        </div>
+        <div class="tool-pills" id="tool-pills"></div>
+        <small class="mit-note">
+          <a href="https://www.facebook.com/hktaihib" target="_blank" rel="noopener noreferrer" class="brand-link">HKT AI HUB</a> · DISCOVER. LEARN. CREATE.
+        </small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">HKT DIRECTOR AI · MEDIA SUITE</div>
+          <h1 id="page-title" data-i18n="pageTitle">Studio Tải Xuống & Phân Tích</h1>
+          <p class="subtitle" data-i18n="subtitle">Tải video 4K, nhạc Suno AI, tách MP3, tạo GIF & bảo vệ tài khoản với Rate-Limit Guard</p>
+        </div>
+        <div class="status-pill"><span class="dot"></span><span data-i18n="localSecure">127.0.0.1 · Bảo mật cục bộ</span></div>
+      </header>
+
+      <!-- STUDIO TAB -->
+      <section class="tab-panel active" id="tab-studio">
+        <div class="card hero-card">
+          <div class="platform-bar">
+            <span class="platform-label" data-i18n="supportedLabel">Nền tảng gợi ý (bấm để chèn mẫu link):</span>
+            <div class="platform-chips" id="platform-chips">
+              <button type="button" class="chip" data-sample="https://www.youtube.com/watch?v=">YouTube 4K</button>
+              <button type="button" class="chip" data-sample="https://www.tiktok.com/@username/video/">TikTok</button>
+              <button type="button" class="chip" data-sample="https://www.facebook.com/share/v/">Facebook</button>
+              <button type="button" class="chip chip-ai" data-sample="https://suno.com/song/">Suno AI</button>
+              <button type="button" class="chip" data-sample="https://www.douyin.com/video/">Douyin</button>
+              <button type="button" class="chip" data-sample="https://www.bilibili.com/video/">Bilibili</button>
+              <button type="button" class="chip" data-sample="https://www.instagram.com/reel/">Instagram</button>
+              <button type="button" class="chip" data-sample="https://x.com/i/status/">X / Twitter</button>
+              <button type="button" class="chip" data-sample="https://soundcloud.com/">SoundCloud</button>
+            </div>
+          </div>
+
+          <label class="field-label" data-i18n="urlLabel">Link video, nhạc Suno AI, playlist hoặc kênh</label>
+          <div class="input-row">
+            <input id="url-input" type="url" placeholder="https://www.youtube.com/watch?v=... hoặc https://suno.com/song/..." />
+            <button id="analyze-btn" class="secondary-btn" data-i18n="analyze">Phân tích</button>
+            <button id="quick-queue-btn" class="primary-btn" data-i18n="quickDownload">Tải ngay</button>
+          </div>
+
+          <div class="options-grid">
+            <label>
+              <span data-i18n="quality">Chất lượng</span>
+              <select id="opt-quality">
+                <option value="best" data-i18n="qBest">Tốt nhất (4K / Best)</option>
+                <option value="2160">2160p (4K)</option>
+                <option value="1080">1080p (Full HD)</option>
+                <option value="720">720p (HD)</option>
+                <option value="480">480p</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="authSource">Xác thực (Cookie)</span>
+              <select id="opt-auth">
+                <option value="" data-i18n="authNone">Không dùng (Công khai)</option>
+                <option value="vault" data-i18n="authVault">Cookie Vault (Đã mã hóa)</option>
+                <option value="browser:chrome" data-i18n="authChrome">Trình duyệt Chrome</option>
+                <option value="browser:edge" data-i18n="authEdge">Trình duyệt Edge</option>
+                <option value="browser:firefox" data-i18n="authFirefox">Trình duyệt Firefox</option>
+                <option value="browser:brave" data-i18n="authBrave">Trình duyệt Brave</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="trimStart">Cắt từ (giây)</span>
+              <input id="opt-trim-start" type="number" min="0" value="0" />
+            </label>
+            <label>
+              <span data-i18n="trimEnd">Đến (giây, 0 = hết)</span>
+              <input id="opt-trim-end" type="number" min="0" value="0" />
+            </label>
+            <label>
+              <span data-i18n="splitSec">Chia đoạn (giây, 0 = tắt)</span>
+              <input id="opt-split" type="number" min="0" value="0" />
+            </label>
+            <label>
+              <span data-i18n="subLangs">Ngôn ngữ phụ đề</span>
+              <input id="opt-sub-langs" type="text" value="vi,en" />
+            </label>
+          </div>
+
+          <div class="toggles-row">
+            <label class="check"><input type="checkbox" id="opt-audio" /> <span data-i18n="audioOnly">Chỉ lấy âm thanh (MP3)</span></label>
+            <label class="check"><input type="checkbox" id="opt-subs" /> <span data-i18n="downloadSubs">Tải phụ đề</span></label>
+            <label class="check"><input type="checkbox" id="opt-embed-subs" /> <span data-i18n="embedSubs">Nhúng phụ đề</span></label>
+            <label class="check"><input type="checkbox" id="opt-gif" /> <span data-i18n="toGif">Xuất thành GIF</span></label>
+          </div>
+        </div>
+
+        <div class="card" id="analyze-result" hidden>
+          <div class="card-head">
+            <div>
+              <h2 id="analyze-title" data-i18n="analyzeTitle">Kết quả phân tích</h2>
+              <small id="analyze-meta" class="muted"></small>
+            </div>
+            <button id="enqueue-all-btn" class="primary-btn" data-i18n="queueAll">Thêm tất cả vào hàng đợi</button>
+          </div>
+          <div class="media-list" id="analyze-items"></div>
+        </div>
+      </section>
+
+      <!-- QUEUE TAB -->
+      <section class="tab-panel" id="tab-queue">
+        <div class="card">
+          <div class="card-head">
+            <h2 data-i18n="navQueue">Hàng đợi</h2>
+          </div>
+          <div id="queue-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- HISTORY TAB -->
+      <section class="tab-panel" id="tab-history">
+        <div class="card">
+          <div class="card-head">
+            <input id="history-search" type="search" placeholder="Tìm theo tiêu đề hoặc URL..." />
+            <button id="clear-history-btn" class="danger-btn" data-i18n="clearHistory">Xóa lịch sử</button>
+          </div>
+          <div id="history-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- TOOLS & VAULT TAB -->
+      <section class="tab-panel" id="tab-tools">
+        <div class="grid-2">
+          <div class="card">
+            <h2 data-i18n="toolsTitle">Công cụ lõi (Zero-Bundled)</h2>
+            <p class="muted" data-i18n="toolsDesc">Không nhồi file .exe vào bộ cài để tránh báo nhầm virus. Tải yt-dlp trực tiếp từ GitHub kèm kiểm tra SHA-256.</p>
+            <div id="tools-status-box" class="status-box"></div>
+            <button id="install-ytdlp-btn" class="primary-btn" data-i18n="installYtdlp">Cài đặt / Cập nhật yt-dlp (SHA-256)</button>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="vaultTitle">Cookie Vault (AES-256-GCM)</h2>
+            <p class="muted" data-i18n="vaultDesc">Dán nội dung file cookies.txt (Netscape) để mã hóa cục bộ bằng AES-256-GCM + scrypt. Không cần Playwright/Chrome.</p>
+            <div id="vault-status" class="muted"></div>
+            <textarea id="vault-input" rows="5" placeholder="# Netscape HTTP Cookie File..."></textarea>
+            <div class="input-row">
+              <button id="save-vault-btn" class="primary-btn" data-i18n="saveVault">Mã hóa & Lưu</button>
+              <button id="clear-vault-btn" class="danger-btn" data-i18n="clearVault">Xóa Vault</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="settingsTitle">Cài đặt hệ thống & Rate-Limit Guard</h2>
+          <div class="options-grid">
+            <label>
+              <span data-i18n="outputDir">Thư mục lưu</span>
+              <input id="set-output-dir" type="text" />
+            </label>
+            <label>
+              <span data-i18n="concurrency">Số luồng tải song song (1-8)</span>
+              <input id="set-concurrency" type="number" min="1" max="8" />
+            </label>
+            <label>
+              <span data-i18n="domainDelay">Giãn cách mỗi domain (ms)</span>
+              <input id="set-delay" type="number" min="0" step="500" />
+            </label>
+          </div>
+          <button id="save-settings-btn" class="primary-btn" data-i18n="saveSettings">Lưu cài đặt</button>
+        </div>
+      </section>
+
+      <!-- GUIDE TAB -->
+      <section class="tab-panel" id="tab-guide">
+        <div class="grid-2">
+          <div class="card">
+            <h2 data-i18n="g1Title">1. Tải Video, Nhạc Suno AI & Playlist</h2>
+            <p class="muted" data-i18n="g1Desc">Dán link vào ô tìm kiếm ở tab Tải xuống: bấm Tải ngay để tải nhanh 1 link, hoặc bấm Phân tích để xem danh sách Playlist/Kênh. Với Suno AI (suno.com/song/...), chọn Chỉ lấy âm thanh (MP3) nếu muốn tải nhạc MP3.</p>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="g2Title">2. Cài FFmpeg để tải 4K, MP3 & GIF</h2>
+            <p class="muted" data-i18n="g2Desc">Nếu máy chưa cài FFmpeg, HKTVault vẫn tự chọn MP4 gộp sẵn. Để mở khóa 4K/1080p, tách MP3, cắt video, chia đoạn và xuất GIF, hãy cài FFmpeg 1 lần:</p>
+            <div class="status-box">
+              <div><strong>Windows:</strong> <code>winget install Gyan.FFmpeg</code></div>
+              <div><strong>macOS:</strong> <code>brew install ffmpeg</code></div>
+              <div><strong>Linux:</strong> <code>sudo apt install ffmpeg</code></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="g3Title">3. Tải trang yêu cầu đăng nhập (Douyin, nhóm kín...)</h2>
+            <p class="muted" data-i18n="g3Desc">Chọn trình duyệt bạn đã đăng nhập ở mục Xác thực (Cookie), hoặc xuất file cookies.txt (Netscape) rồi dán vào Cookie Vault ở tab Công cụ & Vault để mã hóa AES-256-GCM cục bộ.</p>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="g4Title">4. Bảo vệ tài khoản (Rate-Limit Guard)</h2>
+            <p class="muted" data-i18n="g4Desc">Khi tải hàng loạt từ cùng 1 nền tảng (Douyin/TikTok/Facebook), hãy giữ Giãn cách mỗi domain từ 2500ms trở lên trong tab Công cụ & Vault để tránh bị giới hạn IP hoặc khóa tài khoản.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

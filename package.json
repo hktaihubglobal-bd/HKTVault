@@ -1,0 +1,31 @@
+{
+  "name": "hktvault",
+  "version": "1.0.0",
+  "description": "Zero-bloat, cross-platform local Web Studio & CLI media downloader powered by yt-dlp and FFmpeg",
+  "type": "module",
+  "bin": {
+    "hktvault": "./bin/hktvault.mjs"
+  },
+  "scripts": {
+    "start": "node bin/hktvault.mjs",
+    "setup": "node bin/hktvault.mjs setup",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "keywords": [
+    "video-downloader",
+    "yt-dlp",
+    "ffmpeg",
+    "4k",
+    "web-ui",
+    "cli",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "author": "HKT AI HUB — DISCOVER. LEARN. CREATE. (https://www.facebook.com/hktaihib)",
+  "homepage": "https://www.facebook.com/hktaihib",
+  "dependencies": {},
+  "devDependencies": {}
+}
